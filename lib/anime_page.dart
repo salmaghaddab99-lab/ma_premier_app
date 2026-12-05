@@ -2,7 +2,13 @@
 import 'package:flutter/material.dart';
 
 class AnimePage extends StatefulWidget {
-  const AnimePage({super.key});
+  final String titre;
+final int total;
+  const AnimePage({
+    super.key,
+required this.titre,
+required this.total,
+});
 
   @override
   State<AnimePage> createState() => _AnimePageState();
@@ -10,7 +16,7 @@ class AnimePage extends StatefulWidget {
 
 class _AnimePageState extends State<AnimePage> {
   int vus = 0;
-  final int total = 37;
+  
 
   @override
   Widget build(BuildContext context) {
@@ -24,8 +30,8 @@ class _AnimePageState extends State<AnimePage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text(
-              'Death Note',
+             Text(
+             widget.titre,
               style: TextStyle(
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
@@ -40,14 +46,14 @@ class _AnimePageState extends State<AnimePage> {
             const SizedBox(height: 16),
 
             Text(
-              '$vus / $total',
+              '$vus / $widget.total',
               style: Theme.of(context).textTheme.displayMedium,
             ),
 
             const SizedBox(height: 24),
 
             LinearProgressIndicator(
-              value: vus / total,
+              value: vus / widget.total,
             ),
 
             const SizedBox(height: 32),
@@ -81,7 +87,7 @@ class _AnimePageState extends State<AnimePage> {
                 ElevatedButton(
                   onPressed: () {
                     setState(() {
-                      if (vus < total) {
+                      if (vus < widget.total) {
                         vus++;
                       }
                     });

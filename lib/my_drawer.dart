@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'anime_page.dart';
+import 'liste_page.dart';
 import 'login_page.dart'; 
+import 'main.dart';
 class MyDrawer extends StatelessWidget {
 const MyDrawer({super.key});
 @override
@@ -16,10 +17,11 @@ ListTile(
 leading: const Icon(Icons.movie, color: Colors.lightGreen),
 title: const Text('Animé'),
 onTap: () {
+  prefs.remove('connecte');
 Navigator.pop(context);
 Navigator.push(
 context,
-MaterialPageRoute(builder: (context) => const AnimePage()),
+MaterialPageRoute(builder: (context) => const ListePage()),
 );
 },
 ),
